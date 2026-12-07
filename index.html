@@ -6,9 +6,6 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Macroscopic Grid Cell Sim</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#eef0ea; --panel:#ffffff; --panel2:#f6f7f3; --ink:#17202b; --muted:#5b6b7c;
@@ -27,10 +24,10 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
-  body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif;font-size:15px;line-height:1.45}
+  body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:15px;line-height:1.45}
   button,[role="button"],select,input:not([type="checkbox"]){min-height:2.4rem}
   button{font-family:inherit;cursor:pointer}
-  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
   .wrap{max-width:1280px;margin:0 auto;padding:14px 14px 28px}
   /* header strip */
   .topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between;margin:2px 0 12px}
@@ -40,7 +37,7 @@
   .live-stats{display:flex;gap:8px;flex-wrap:wrap}
   .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 11px;min-width:104px;box-shadow:var(--shadow)}
   .stat .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
-  .stat .v{font-family:"IBM Plex Mono",monospace;font-size:16px;font-weight:600;margin-top:1px}
+  .stat .v{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px;font-weight:600;margin-top:1px}
   .stat .v small{font-size:11px;color:var(--muted);font-weight:400}
   .stat.err-bad .v{color:var(--red)} .stat.err-ok .v{color:var(--teal)}
   /* layout */
@@ -54,7 +51,7 @@
   /* arena */
   .arena-wrap{position:relative;background:#0d1f1a}
   canvas#arena{display:block;width:100%;height:auto;aspect-ratio:1/1;touch-action:none;cursor:crosshair}
-  .arena-badge{position:absolute;left:10px;top:10px;background:rgba(8,18,16,.78);color:#d9f5ec;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:5px 9px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;pointer-events:none}
+  .arena-badge{position:absolute;left:10px;top:10px;background:rgba(8,18,16,.78);color:#d9f5ec;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:5px 9px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;pointer-events:none}
   .arena-badge b{color:#5eead4}
   .flash{position:absolute;left:50%;top:12px;transform:translateX(-50%) translateY(-6px);background:#0e7c6b;color:#fff;font-weight:600;font-size:13px;padding:7px 13px;border-radius:999px;opacity:0;transition:all .25s;pointer-events:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
   .flash.on{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -70,7 +67,7 @@
   .ctl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;padding:12px 14px;border-top:1px solid var(--line)}
   @media (max-width:520px){.ctl-grid{grid-template-columns:1fr}}
   .ctl label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:2px}
-  .ctl label output{font-family:"IBM Plex Mono",monospace;color:var(--ink);font-weight:600}
+  .ctl label output{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);font-weight:600}
   .ctl input[type=range]{width:100%;accent-color:var(--teal);min-height:1.6rem}
   .seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
   .seg button{flex:1;border:0;background:var(--panel);color:var(--muted);font-size:12.5px;font-weight:600;padding:7px 4px}
@@ -85,7 +82,7 @@
   .dpad .sp{visibility:hidden}
   .drive-note{font-size:12.5px;color:var(--muted)}
   .drive-note b{color:var(--ink)}
-  kbd{font-family:"IBM Plex Mono",monospace;font-size:11px;background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 5px}
+  kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 5px}
   /* modules */
   .mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:9px}
   .mod{border:1px solid var(--line);border-radius:11px;padding:8px;background:var(--panel2);cursor:pointer;text-align:left;width:100%}
@@ -93,14 +90,14 @@
   .mod canvas{display:block;width:100%;height:auto;border-radius:7px;background:#101b26}
   .mod .mn{font-size:11px;font-weight:700;margin-top:6px;display:flex;align-items:center;gap:5px}
   .mod .mn i{width:9px;height:9px;border-radius:3px;display:inline-block;flex:none}
-  .mod .mp{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted)}
+  .mod .mp{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:var(--muted)}
   .mod .mf{height:5px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
   .mod .mf i{display:block;height:100%;background:var(--teal);width:0%}
   /* readout table */
   .rows{display:grid;gap:0}
   .row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
   .row:last-child{border-bottom:0}
-  .row .k{color:var(--muted)} .row .v{font-family:"IBM Plex Mono",monospace;font-weight:600;text-align:right}
+  .row .k{color:var(--muted)} .row .v{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600;text-align:right}
   .swatch{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
   /* map */
   canvas#expmap{display:block;width:100%;height:auto;aspect-ratio:1/.72;background:#101b26;border-radius:10px}
@@ -110,14 +107,14 @@
   .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-top:9px}
   .legend span{display:inline-flex;align-items:center;gap:5px}
   /* log */
-  .log{font-family:"IBM Plex Mono",monospace;font-size:11.8px;line-height:1.55;max-height:148px;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  .log{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.8px;line-height:1.55;max-height:148px;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
   .log div{white-space:normal;word-break:break-word;margin-bottom:2px}
   .log .t{color:var(--muted)} .log .good{color:var(--teal);font-weight:600} .log .warn{color:var(--amber);font-weight:600}
   /* confidence */
   .conf-wrap{margin-top:10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 11px}
   .conf-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
   .conf-head .k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
-  .conf-head .v{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:18px}
+  .conf-head .v{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;font-size:18px}
   .conf-bar{height:9px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 6px}
   .conf-bar i{display:block;height:100%;border-radius:99px;transition:width .25s,background .25s}
   .conf-sub{font-size:12px;color:var(--muted);line-height:1.5}
@@ -128,19 +125,19 @@
   .mini-bar{height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
   .mini-bar i{display:block;height:100%}
   .mod .ma{font-size:10.5px;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between}
-  .mod .ma b{font-family:"IBM Plex Mono",monospace;color:var(--ink)}
+  .mod .ma b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
   .stat.conf-high .v{color:var(--teal)} .stat.conf-med .v{color:var(--amber)} .stat.conf-low .v{color:var(--red)}
   .recon-conf{display:flex;align-items:center;gap:8px;min-width:118px}
   .recon-conf .track{flex:1;height:7px;border-radius:99px;background:var(--line);overflow:hidden;min-width:54px}
   .recon-conf .track i{display:block;height:100%}
-  .recon-conf .pct{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:12.5px;white-space:nowrap}
+  .recon-conf .pct{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;font-size:12.5px;white-space:nowrap}
   /* explainer */
   .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
   @media (max-width:920px){.how{grid-template-columns:1fr}}
   .how .card-b p{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
   .how h3{margin:0;font-size:14.5px}
-  .how .num{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;color:var(--teal);letter-spacing:.08em}
-  .eq{font-family:"IBM Plex Mono",monospace;font-size:12px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-top:9px;white-space:normal;word-break:break-word;line-height:1.5}
+  .how .num{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;font-weight:700;color:var(--teal);letter-spacing:.08em}
+  .eq{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-top:9px;white-space:normal;word-break:break-word;line-height:1.5}
   footer{margin-top:16px;color:var(--muted);font-size:12.5px;text-align:center}
 </style>
 </head>
@@ -682,8 +679,8 @@ function drawArena(){
     actx.strokeStyle= near? "#5eead4":"rgba(255,255,255,.35)"; actx.lineWidth=near?2.5:1.5;
     actx.beginPath(); actx.arc(c[0],c[1],2.2/world*S,0,TAU); actx.stroke();
     actx.fillStyle="#fff"; actx.beginPath(); actx.arc(c[0],c[1],5,0,TAU); actx.fill();
-    actx.fillStyle="#0b1520"; actx.font="700 10px 'IBM Plex Mono',monospace"; actx.textAlign="center"; actx.textBaseline="middle"; actx.fillText("⌖",c[0],c[1]+.5);
-    actx.font="600 12.5px 'IBM Plex Sans',sans-serif"; actx.fillStyle="#fff";
+    actx.fillStyle="#0b1520"; actx.font="700 10px ui-monospace,monospace"; actx.textAlign="center"; actx.textBaseline="middle"; actx.fillText("⌖",c[0],c[1]+.5);
+    actx.font="600 12.5px system-ui,sans-serif"; actx.fillStyle="#fff";
     actx.shadowColor="rgba(0,0,0,.7)"; actx.shadowBlur=4;
     actx.fillText(L.name,c[0],c[1]-2.2/world*S-11); actx.shadowBlur=0;
   });
@@ -711,7 +708,7 @@ function drawArena(){
   /* scale bar */
   actx.fillStyle="rgba(8,18,16,.75)"; actx.fillRect(S-118,S-34,106,22);
   actx.fillStyle="#d9f5ec"; actx.fillRect(S-108,S-24,5/world*S,3);
-  actx.font="11px 'IBM Plex Mono',monospace"; actx.textAlign="left"; actx.fillText("5 m",S-108+5/world*S+7,S-19);
+  actx.font="11px ui-monospace,monospace"; actx.textAlign="left"; actx.fillText("5 m",S-108+5/world*S+7,S-19);
 }
 
 /* ============ experience map ============ */
@@ -726,7 +723,7 @@ function drawExpMap(){
   function p(x,y){ return [ x/world*W, y/world*H ]; }
   landmarks.forEach(function(L){ var c=p(L.x,L.y);
     ectx.fillStyle="rgba(125,180,255,.16)"; ectx.beginPath(); ectx.arc(c[0],c[1],15,0,TAU); ectx.fill();
-    ectx.fillStyle="#7db4ff"; ectx.font="600 11px 'IBM Plex Sans',sans-serif"; ectx.textAlign="center"; ectx.fillText(L.name,c[0],c[1]-20);
+    ectx.fillStyle="#7db4ff"; ectx.font="600 11px system-ui,sans-serif"; ectx.textAlign="center"; ectx.fillText(L.name,c[0],c[1]-20);
   });
   if(nodes.length>1){
     ectx.strokeStyle="rgba(45,212,191,.6)"; ectx.lineWidth=2; ectx.beginPath();
@@ -742,7 +739,7 @@ function drawExpMap(){
     ectx.save(); ectx.translate(c[0],c[1]); ectx.rotate(Math.PI/4); ectx.fillRect(-5,-5,10,10); ectx.restore();
     if(n.anchor){ ectx.strokeStyle="#7db4ff"; ectx.lineWidth=1.8; ectx.beginPath(); ectx.arc(c[0],c[1],11,0,TAU); ectx.stroke(); }
     if(last){ ectx.strokeStyle="#f5b14c"; ectx.lineWidth=1.6; ectx.beginPath(); ectx.arc(c[0],c[1],14,0,TAU); ectx.stroke(); }
-    ectx.fillStyle="rgba(255,255,255,.85)"; ectx.font="10px 'IBM Plex Mono',monospace"; ectx.textAlign="center";
+    ectx.fillStyle="rgba(255,255,255,.85)"; ectx.font="10px ui-monospace,monospace"; ectx.textAlign="center";
     ectx.fillText("#"+n.id+" · "+Math.round(cf*100)+"%", c[0], c[1]+22);
   });
   var cc=p(decoded.x,decoded.y);
@@ -875,15 +872,15 @@ function drawRecon(pts, clusters, hull, bb){
     rctx.fillStyle= pt.anchor? "#7db4ff":"rgba(45,212,191,.85)";
     rctx.save(); rctx.translate(c[0],c[1]); rctx.rotate(Math.PI/4); rctx.fillRect(-4,-4,8,8); rctx.restore(); });
   landmarks.forEach(function(L){ var c=p(L.x,L.y);
-    rctx.fillStyle="rgba(255,255,255,.85)"; rctx.font="11px 'IBM Plex Mono',monospace"; rctx.textAlign="center"; rctx.fillText("⌖",c[0],c[1]+4); });
+    rctx.fillStyle="rgba(255,255,255,.85)"; rctx.font="11px ui-monospace,monospace"; rctx.textAlign="center"; rctx.fillText("⌖",c[0],c[1]+4); });
   clusters.forEach(function(c,i){ var cc=p(c.x,c.y);
     var col=confHex(c.confidence||0.5);
     /* spread puff */
     if(c.spread){ rctx.fillStyle="rgba(255,255,255,.08)"; rctx.beginPath(); rctx.arc(cc[0],cc[1],Math.max(10,c.spread/world*W),0,TAU); rctx.fill(); }
     rctx.strokeStyle=col; rctx.lineWidth=2.5; rctx.beginPath(); rctx.arc(cc[0],cc[1],13,0,TAU); rctx.stroke();
-    rctx.fillStyle=col; rctx.font="700 12px 'IBM Plex Sans',sans-serif"; rctx.textAlign="center";
+    rctx.fillStyle=col; rctx.font="700 12px system-ui,sans-serif"; rctx.textAlign="center";
     rctx.fillText("D"+(i+1)+" · "+Math.round((c.confidence||0)*100)+"%", cc[0], cc[1]-19); });
-  rctx.fillStyle="rgba(255,255,255,.6)"; rctx.font="11px 'IBM Plex Sans',sans-serif"; rctx.textAlign="left";
+  rctx.fillStyle="rgba(255,255,255,.6)"; rctx.font="11px system-ui,sans-serif"; rctx.textAlign="left";
   rctx.fillText("shaded = visited hull · dashed = walk bounds · ⌖ = true landmarks (grading only)", 10, H-10);
 }
 

@@ -1,16 +1,20 @@
 # Grid Cell Sim
 
+![Grid Cell Sim: five grid modules, the decoded position, and the experience map](assets/screenshot.png)
+
+<sub>Short demo: [`assets/demo.gif`](assets/demo.gif)</sub>
+
 A macroscopic grid-cell system that functions: five hexagonal grid modules
 path-integrate movement as phases only, a residue decoder recovers position
 from the phases alone, and place nodes dropped along the way build a sparse
 experience map of the space.
 
-By Cameron Hilton.
+By Cameron Hilton. Released under the [MIT License](LICENSE).
 
 ## Run it
 
-Open `index.html` in a browser. No build step, no server, no dependencies
-(the only external request is Google Fonts, with a system-font fallback).
+Open `index.html` in a browser. No build step, no server, no dependencies, and no
+network requests: everything is in the one file and uses system fonts.
 
 - Walk with WASD / arrow keys, the on-screen pad, drag-to-walk, or the
   autopilot ("Walk a loop for me").
