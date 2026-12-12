@@ -24,7 +24,8 @@ By Cameron Hilton. Released under the [MIT License](LICENSE).
 ## Run it
 
 Open `index.html` in a browser. There is no build step, no server, no dependencies and no
-network requests: everything is in the one file and uses system fonts.
+network requests: `index.html` loads only its sibling `style.css` and `app.js`, and uses system
+fonts. No inline scripts or styles, so it runs under a strict Content-Security-Policy.
 
 - Walk with WASD or the arrow keys, the on-screen pad, drag-to-walk, or the autopilot
   ("Walk a loop for me", which visits landmarks in random order).
@@ -68,7 +69,9 @@ network requests: everything is in the one file and uses system fonts.
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole simulator: markup, styles and script, no dependencies |
+| `index.html` | The simulator's markup |
+| `style.css` | Its styles |
+| `app.js` | The whole simulation, decoder and map, no dependencies |
 | `docs/design.md` | Architecture, storage format, and the confidence model |
 | `docs/notes.md` | The research thread behind it: non-biological equivalents of grid cells, the residue/odometer view, scale maintenance and warped metrics, multi-scale grids, grid/time cells, compactness of sparse maps, and the analogy to inferring unobserved objects in astronomy (Neptune, EHT closure phases, Planet Nine) |
 | `assets/` | README media, captured from real runs of `index.html` |
@@ -78,5 +81,6 @@ There is no test suite or build. To check a change, open the page and walk.
 ## Provenance
 
 Built on 2026-11-15 as an interactive web artifact ("Macroscopic Grid Cell Sim") and
-exported to this single-file form. The artifact remains the living copy; this repo is the
+exported to this static form (first a single file, since split into `index.html`, `style.css`
+and `app.js`). The artifact remains the living copy; this repo is the
 durable, versioned snapshot of the sim plus its design and research notes.
